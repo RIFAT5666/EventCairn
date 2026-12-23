@@ -13,6 +13,42 @@ const fields = [
 let running = false;
 let initialized;
 const attempted = new Set();
+const dns = require('node:dns').promises;
+const tls = require('node:tls');
+const primusHost = 'api2.padolabs.org';
+function bounded(work, milliseconds = 6000) {
+  return new Promise(resolve => {
+    const timer = setTimeout(() => resolve({ ok: false, error: 'TIMEOUT' }), milliseconds);
+    Promise.resolve().then(work).then(
+      value => { clearTimeout(timer); resolve({ ok: true, value }); },
+      error => { clearTimeout(timer); resolve({ ok: false, error: String(error?.code || error?.name || 'ERROR').slice(0, 60) }); }
+    );
+  });
+}
+function checkTls() {
+  return new Promise((resolve, reject) => {
+    const socket = tls.connect({ host: primusHost, port: 443, servername: primusHost, rejectUnauthorized: true });
+    socket.setTimeout(5000, () => socket.destroy(Object.assign(new Error('Timeout'), { code: 'TIMEOUT' })));
+    socket.once('secureConnect', () => { const protocol = socket.getProtocol(); socket.end(); resolve(protocol); });
+    socket.once('error', reject);
+  });
+}
+function checkWebSocket(path) {
+  return new Promise((resolve, reject) => {
+    const socket = new WebSocket('wss://' + primusHost + '/' + path);
+    const timer = setTimeout(() => { socket.close(); reject(Object.assign(new Error('Timeout'), { code: 'TIMEOUT' })); }, 5000);
+    socket.addEventListener('open', () => { clearTimeout(timer); socket.close(); resolve('OPEN'); }, { once: true });
+    socket.addEventListener('error', () => { clearTimeout(timer); reject(Object.assign(new Error('WebSocket failed'), { code: 'WEBSOCKET_ERROR' })); }, { once: true });
+  });
+}
+async function checkConnectivity() {
+  const [dnsResult, tlsResult, proxy, algorithm, algorithmProxy] = await Promise.all([
+    bounded(() => dns.lookup(primusHost, { all: true })), bounded(checkTls),
+    bounded(() => checkWebSocket('algoproxy')), bounded(() => checkWebSocket('algorithm')),
+    bounded(() => checkWebSocket('algorithm-proxy')),
+  ]);
+  return { host: primusHost, runtime: process.version, region: process.env.VERCEL_REGION || null, dns: dnsResult, tls: tlsResult, websocket: { proxy, algorithm, algorithmProxy } };
+}
 function authorized(token) {
   const expected = process.env.PROBE_TOKEN;
   if (!expected || typeof token !== 'string') return false;
@@ -37,6 +73,7 @@ async function handler(req, res) {
   const body = typeof req.body === 'string' ? Object.fromEntries(new URLSearchParams(req.body)) : req.body;
   if (!authorized(body?.token)) return res.status(403).json({ error: 'Forbidden' });
   const operation = body.operation;
+  if (operation === 'connectivity') return res.status(200).json(await checkConnectivity());
   if (operation !== 'health' && !Object.hasOwn(sources, operation)) return res.status(400).json({ error: 'Invalid operation' });
   if (!process.env.PRIMUS_APP_ID || !process.env.PRIMUS_APP_SECRET) return res.status(503).json({ error: 'Credentials not configured' });
   if (running) return res.status(409).json({ error: 'Busy' });
