@@ -1,2 +1,5 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>EventCairn feasibility</title><main><h1>EventCairn feasibility probe</h1><p>Live attestation access is closed.</p><form action="/api/probe" method="post"><label>Operator token <input type="password" name="token" required autocomplete="off"></label><input type="hidden" name="operation" value="quota"><button type="submit">Check quota only</button></form></main></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer"><title>EventCairn verification</title></head>
+<body><main><h1>EventCairn verification</h1><p>Protected operator access. Check quota before submitting the authorized test.</p>
+<form method="post" action="/api/probe" autocomplete="off"><label>Operator token <input name="token" type="password" required autocomplete="off"></label>
+<button name="operation" value="quota">Check quota</button><button name="operation" value="digitalocean">Submit single DigitalOcean test</button></form></main></body></html>
