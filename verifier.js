@@ -102,8 +102,8 @@
       report.source=p.request.url; report.timestamp=p.timestamp;
       const isFixture=Boolean(FIXTURES[report.sha256]);
       if (encrypted) {
+        assert(report.signer===TEST_SIGNER,'Fixture signature does not recover the pinned test signer');
         assert(isFixture,'Encrypted inputs require a pinned official fixture. The detached key is outside the signed envelope.');
-        assert(report.signer===TEST_SIGNER,'Fixture signer mismatch');
         pass('Signature','Recovered pinned Primus test signer');
         assert(new URL(p.request.url).origin==='https://x.com' && p.request.method==='GET','Fixture source mismatch');
         pass('Source binding','Exact published bundle hash and signed request');
