@@ -1,0 +1,9 @@
+{
+  "installCommand": "npm install --ignore-scripts --no-audit --no-fund",
+  "functions": {
+    "api/probe.js": {
+      "includeFiles": "node_modules/@primuslabs/zktls-core-sdk/dist/algorithm/**",
+      "maxDuration": 180
+    }
+  }
+}
