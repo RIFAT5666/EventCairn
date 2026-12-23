@@ -6,7 +6,7 @@ Evidence and decision studio for service dependencies. Import signed Primus obse
 
 1. Open https://eventcairn.vercel.app and run the official full and partial fixtures. Both are historical X examples with the **Primus test signer**, separate from production and excluded from the dependency decision.
 2. Select a fixture, inspect the signature/source/ciphertext checks, then test tamper rejection.
-3. Switch the simulator to Synthetic incident scenario. Compare normal, outage, conflict and stale cases. Change the policy version or replay time. Replay animates each evaluated provider and the gate decision.
+3. Switch the simulator to Synthetic incident scenario. Compare normal, outage, recovery, minor degradation, conflict and stale cases. Use the observation chips, time slider and Play timeline for chronological replay. Change the policy version. Replay animates each evaluated provider, evidence connections and the gate decision. Verification results animate only when the actual verifier has returned. Reduced-motion preferences are respected.
 4. Import a compatible signed production status JSON bundle if available. Exact supported URLs are GitHub Status and DigitalOcean Status v2/status.json. Production signer is the production constant in the pinned SDK. The app requires four typed reveal fields, exact selectors and source, recipient, supported headers and conditions, and a valid timestamp. An authentic production status fixture has yet to be obtained, so this profile remains unvalidated against actual provider output.
 5. Export the JSON audit. It includes original imported evidence, verification observations, selection, cutoff and policy. Keep your own sensitive evidence files private. Nothing is uploaded by the app.
 

@@ -86,6 +86,9 @@
     assert(Number.isSafeInteger(legacy?.followers_count) && typeof core?.screen_name==='string','Expected official fixture fields absent');
     return {followers:legacy.followers_count, account:core.screen_name};
   }
+  function supportedSource(request) {
+    return Boolean(request && Object.hasOwn(SOURCES,request.url) && request.method==='GET' && request.body==='');
+  }
   async function verify(raw, ethers, now=Date.now()) {
     const checks=[]; const pass=(name, detail)=>checks.push({name,detail,pass:true});
     const report={classification:'rejected',checks,eligible:false,now};
@@ -116,7 +119,7 @@
       }
       assert(report.signer===PRODUCTION_SIGNER,'Signer is outside the SDK 0.3.9 production allowlist');
       pass('Signature','Recovered the pinned SDK production signer');
-      assert(Object.hasOwn(SOURCES,p.request.url)&&p.request.method==='GET'&&p.request.body==='','Exact supported service endpoint, method and empty body required');
+      assert(supportedSource(p.request),'Exact supported service endpoint, method and empty body required');
       pass('Source binding','Exact signed HTTPS URL and method');
       assert(p.reponseResolve.length===4&&new Set(p.reponseResolve.map(x=>x.keyName)).size===4&&p.reponseResolve.every(x=>Object.hasOwn(SELECTORS,x.keyName)&&x.parseType==='json'&&SELECTORS[x.keyName]===x.parsePath),'Required signed selectors do not match');
       const conditions=JSON.parse(p.attConditions);
@@ -158,5 +161,5 @@
     const verdict=invalid?'HOLD':down?'BLOCK':degraded&&policy.blockMinor?'BLOCK':degraded?'REVIEW':'ALLOW';
     return {policy,asOf,mode,steps,verdict};
   }
-  root.EventCairn={verify,replay,digest,hashBytes,MAX_BYTES,FIXTURES,TEST_SIGNER,PRODUCTION_SIGNER};
+  root.EventCairn={verify,replay,digest,hashBytes,supportedSource,MAX_BYTES,FIXTURES,TEST_SIGNER,PRODUCTION_SIGNER};
 })(globalThis);
