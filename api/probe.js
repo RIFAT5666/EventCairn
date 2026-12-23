@@ -97,40 +97,9 @@ async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'POST required' });
   const body = typeof req.body === 'string' ? Object.fromEntries(new URLSearchParams(req.body)) : req.body;
   if (!authorized(body?.token)) return res.status(403).json({ error: 'Forbidden' });
-  const operation = body.operation;
-  if (operation === 'digitalocean') return res.status(410).json({ error: 'Operation disabled' });
-  if (operation === 'quota') {
+  if (body.operation === 'quota') {
     try { return res.status(200).json(await readQuota()); } catch { return res.status(503).json({ error: 'Quota unavailable' }); }
   }
-  if (operation === 'connectivity') return res.status(200).json(await checkConnectivity());
-  if (operation !== 'health' && !Object.hasOwn(sources, operation)) return res.status(400).json({ error: 'Invalid operation' });
-  if (!process.env.PRIMUS_APP_ID || !process.env.PRIMUS_APP_SECRET) return res.status(503).json({ error: 'Credentials not configured' });
-  if (running) return res.status(409).json({ error: 'Busy' });
-  running = true;
-  try {
-    if (operation === 'github') {
-      const quota = await readQuota();
-      if (!(Number(quota.remainingQuota) > 0)) return res.status(503).json({ error: 'No available quota' });
-    }
-    const sdk = await getSdk();
-    if (operation === 'health') return res.status(200).json({ sdk: '0.3.9', backend: 'wasm', platform: process.platform, arch: process.arch, node: process.version, init: 'success', configured: true });
-    if (attempted.has(operation)) return res.status(409).json({ error: 'Already attempted in this instance' });
-    // The owner controls the token and invokes each provider once. No retries.
-    // The in-memory guard is advisory in a serverless environment.
-    const request = sdk.generateRequestParams({ url: sources[operation], method: 'GET', header: { Accept: 'application/json' }, body: '' }, fields);
-    request.setAdditionParams('EventCairn:feasibility:v1:' + operation);
-    attempted.add(operation);
-    const attestation = await sdk.startAttestation(request, 120000);
-    const verified = sdk.verifyAttestation(attestation);
-    const modified = { ...attestation, data: attestation.data + ' ' };
-    let modifiedRejected = false;
-    try { modifiedRejected = !sdk.verifyAttestation(modified); } catch { modifiedRejected = true; }
-    return res.status(200).json({ operation, verified, modifiedRejected, attestation });
-  } catch (error) {
-    const proofFailure = summarizeProofFailure(error);
-    return res.status(500).json({ error: 'Probe failed', code: typeof error?.code === 'string' ? error.code.slice(0, 30) : 'UNKNOWN', ...(proofFailure ? { proofFailure } : {}) });
-  } finally {
-    running = false;
-  }
+  return res.status(410).json({ error: 'Attestation budget exhausted' });
 }
 module.exports = handler;
