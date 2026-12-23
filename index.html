@@ -1,2 +1,270 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><title>EventCairn</title><main><h1>EventCairn</h1><p>Feasibility test complete. Live attestation access is closed.</p></main></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>EventCairn • Evidence & decision studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2315292a'/%3E%3Cpath d='M10 28h20l-4-6H14zm4-9h12l-3-5h-6zm3-8h6l-3-5z' fill='%23a5d3ad'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bg:#0b1315;--panel:#112124;--line:#294044;--green:#a6d6b2;--text:#e9f4ee;--muted:#98b0ad;--amber:#e8bd79;--red:#ff978e;--cyan:#84d2d8}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#163537 0,transparent 56%),var(--bg);font:15px/1.55 system-ui,-apple-system,BlinkMacSystemFont,sans-serif;color:var(--text)}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:10px;background:#1a3032;color:var(--text);padding:10px 14px;font-weight:650}button:hover,button:focus-visible{border-color:var(--green)}button:disabled{opacity:.45;cursor:wait}a{color:var(--cyan)}header{border-bottom:1px solid var(--line);padding:22px 5%;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:12px;font-size:22px;font-weight:750;letter-spacing:-.6px}.brand svg{width:40px;height:40px}.badge{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--green);border:1px solid #385849;padding:5px 10px;border-radius:50px;white-space:nowrap}main{width:90%;max-width:1450px;margin:auto;padding:38px 0 70px}.eyebrow{color:var(--green);font-size:12px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,5vw,58px);line-height:1.08;letter-spacing:-.045em;margin:12px 0 14px;max-width:800px}h2{font-size:21px;letter-spacing:-.03em;margin-bottom:14px}h3{font-size:16px}.subtitle{color:var(--muted);max-width:760px}.hero{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:35px}.actions{display:flex;gap:9px;flex-wrap:wrap}.primary{background:var(--green);color:#09221a;border-color:var(--green)}.grid{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}.card{background:linear-gradient(135deg,#142629,#102023);border:1px solid var(--line);border-radius:19px;padding:22px;min-width:0;box-shadow:0 10px 35px #080f1140}.span{grid-column:1/-1}.caption{font-size:13px;color:var(--muted);margin-bottom:14px}.sectiontop{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px}.sectiontop h2{margin:0}.map{display:grid;grid-template-columns:1fr 34px 1.15fr 34px 1fr;align-items:center;gap:8px;min-height:210px;background:repeating-linear-gradient(0deg,transparent 0,transparent 25px,#a6d6b20b 26px),repeating-linear-gradient(90deg,transparent 0,transparent 25px,#a6d6b20b 26px);border:1px solid var(--line);border-radius:14px;padding:14px}.node{padding:15px 10px;border:1px solid var(--line);background:#0d1b1d;border-radius:12px;min-width:0;text-align:center}.node small{display:block;overflow-wrap:anywhere}.providers{display:grid;gap:10px}.line{height:2px;background:#476065;position:relative}.line:after{content:'›';position:absolute;right:0;top:-11px;color:var(--cyan);font-size:20px}.node.active{border-color:var(--green);box-shadow:0 0 22px #a6d6b220}.node.bad{border-color:var(--red)}.node.warn{border-color:var(--amber)}.decision{font-size:clamp(25px,4vw,39px);font-weight:800;letter-spacing:-.05em}.allow{color:var(--green)}.block{color:var(--red)}.hold{color:var(--amber)}.controls{display:grid;gap:12px}.control{display:grid;gap:5px;color:var(--muted);font-size:13px}.control input,.control select{border:1px solid var(--line);border-radius:8px;padding:10px;background:#0c191b;color:var(--text);width:100%;min-width:0}.label{font-size:12px;color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:16px 0}.metric{border:1px solid var(--line);background:#0c191b;padding:13px;border-radius:12px}.metric strong{display:block;font-size:25px}.timeline{display:grid;gap:10px;max-height:330px;overflow:auto}.row{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;align-items:center;text-align:left;gap:12px;width:100%;background:#0d1b1e}.row.selected{border-color:var(--cyan)}.dot{width:10px;height:10px;background:var(--amber);border-radius:50%;flex:none}.dot.good{background:var(--green)}.dot.bad{background:var(--red)}.row small{display:block;color:var(--muted)}.row .kind{margin-left:auto;max-width:33%;font-size:11px;color:var(--muted);text-align:right}.check{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.check:last-child{border:0}.check small{color:var(--muted);display:block;overflow-wrap:anywhere}.check strong{font-size:14px}.symbol{color:var(--green);font-size:18px}.symbol.bad{color:var(--red)}.details{margin-top:14px;border:1px solid var(--line);border-radius:10px;padding:12px;overflow-wrap:anywhere}.details summary{cursor:pointer;color:var(--cyan)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px;color:var(--muted)}.status{min-height:26px;color:var(--amber);font-size:13px;margin:12px 0}.empty{padding:24px 10px;color:var(--muted);text-align:center;border:1px dashed var(--line);border-radius:12px}.trace{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.step{border:1px solid var(--line);padding:9px;border-radius:8px;font-size:12px;color:var(--muted)}.step.revealed{border-color:var(--green);color:var(--text)}.footer{margin-top:24px;color:var(--muted);font-size:13px}.decisionPanel{background:#0b191b;border:1px solid var(--line);border-radius:12px;padding:16px;margin-top:14px}.sr{position:absolute;left:-10000px}.note{border-left:3px solid var(--amber);padding-left:12px;color:var(--muted);font-size:13px;margin:14px 0}.links{display:flex;gap:14px;flex-wrap:wrap}.brand span{color:var(--green)}@media(max-width:850px){.grid{grid-template-columns:1fr}.hero{align-items:start;flex-direction:column}main{width:94%;padding-top:24px}header{padding:16px 3%}.card{padding:16px}.map{grid-template-columns:1fr;gap:9px}.line{height:23px;width:2px;justify-self:center}.line:after{content:'⌄';top:8px;left:-6px}.providers{grid-template-columns:1fr 1fr}.sectiontop{align-items:start}.badge{font-size:10px}.metrics{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{padding:8px}.metric strong{font-size:20px}.card h2{font-size:19px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style></head><body>
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-label="EventCairn logo"><rect width="40" height="40" rx="9" fill="#233f37"/><path d="M8 30h24l-5-7H13zm6-10h12l-3-6h-6zm3-9h6l-3-5z" fill="#a6d6b2"/></svg>Event<span>Cairn</span></div><span class="badge">Local verification · Live generation disabled</span></header>
+<main>
+<section class="hero"><div><div class="eyebrow">Evidence & decision studio</div><h1>Trace every decision back to its evidence.</h1><p class="subtitle">Inspect imported Primus attestations, evaluate dependency health against versioned policies, and reproduce decisions from an audit bundle.</p></div><div class="actions"><button class="primary" id="import">Import bundle</button><input id="file" type="file" accept=".json,application/json" class="sr"><button id="export">Export audit</button></div></section>
+<div class="grid">
+<section class="card"><div class="sectiontop"><h2>Dependency map</h2><span id="domainBadge" class="badge">Production</span></div><p class="caption">Provider observations feed the selected policy and release decision.</p><div class="map" aria-label="Service dependency map"><div class="providers"><button class="node" id="githubNode">GitHub<small id="githubStatus">Unknown</small></button><button class="node" id="digitalNode">DigitalOcean<small id="digitalStatus">Unknown</small></button></div><div class="line"></div><div class="node" id="policyNode">Incident policy<small id="policyName">v1.0</small></div><div class="line"></div><div class="node" id="verdictNode"><small>Release gate</small><div class="decision hold" id="verdict">HOLD</div></div></div><div id="trace" class="trace" aria-live="polite"></div><div class="decisionPanel" id="decisionReason">Awaiting eligible production evidence.</div></section>
+<section class="card"><h2>Policy simulator</h2><div class="controls"><label class="control">Evidence domain<select id="domain"><option value="production">Production evidence</option><option value="synthetic">Synthetic incident scenario</option></select></label><label class="control">Scenario<select id="scenario"><option value="normal">All dependencies healthy</option><option value="outage">DigitalOcean outage</option><option value="conflict">Conflicting GitHub observations</option><option value="stale">Stale evidence</option></select></label><label class="control">Policy version<select id="policy"><option value="1.0">v1.0 — Standard release</option><option value="2.0">v2.0 — Strict release</option></select></label><label class="control">Replay time<input id="asOf" type="range" min="-120" max="0" value="0"><span id="asOfLabel"></span></label><div class="actions"><button class="primary" id="replay">Replay decision</button><button id="now">Reset to now</button></div></div><p class="note">Strict policy blocks minor degradation and requires evidence within 15 minutes. Standard policy requires freshness within 60 minutes.</p></section>
+<section class="card"><div class="sectiontop"><h2>Evidence timeline</h2><button id="clear">Clear imports</button></div><div class="metrics"><div class="metric"><strong id="prodCount">0</strong><span class="label">Production</span></div><div class="metric"><strong id="testCount">0</strong><span class="label">Official test</span></div><div class="metric"><strong id="rejectCount">0</strong><span class="label">Rejected</span></div></div><div class="actions"><button id="full">Run official full fixture</button><button id="partial">Run partial fixture</button><button id="tamper" disabled>Test tamper rejection</button></div><div id="status" class="status" role="status">Import a signed JSON file or run an official historical fixture.</div><div id="timeline" class="timeline" aria-label="Evidence records"></div></section>
+<section class="card"><h2>Verification inspector</h2><p class="caption">Cryptographic checks, source binding, trust domain and policy eligibility.</p><div id="inspector" class="empty">Select an evidence record to inspect its verification trace.</div></section>
+<section class="card span"><h2>Evidence contract</h2><p class="caption">Official encrypted fixtures are pinned by SHA-256 and verified against the SDK test signer. Production imports require the SDK 0.3.9 production signer, exact status endpoints and four reveal fields. Synthetic scenarios are isolated from imported evidence. All verification happens in this browser.</p><div class="links"><a href="https://github.com/primus-labs/zktls-att-verification/tree/c5f99a42f6ab3a8913dabdcac360a2be6429e945" target="_blank" rel="noopener">Official verifier source ↗</a><a href="https://github.com/primus-labs/zktls-core-sdk/blob/24b1944f1c53154420649ae9cbe13865d41ab6de/src/config/env.ts" target="_blank" rel="noopener">Pinned signer configuration ↗</a><a href="https://github.com/RIFAT5666/EventCairn" target="_blank" rel="noopener">Project repository ↗</a></div></section>
+</div><footer class="footer">EventCairn · Evidence stays in your browser. Public example downloads use pinned source URLs. Audit export includes original imported bytes for independent verification.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js" integrity="sha384-Htz1SE4Sl5aitpvFgr2j0sfsGUIuSXI6t8hEyrlQ93zflEF3a29bH2AvkUROUw7J" crossorigin="anonymous"></script>
+<script>/* EventCairn independently implements the signed encoding in the Primus Core SDK
+ * 0.3.9 and the published Rust verifier. No attestation service is called. */
+(function (root) {
+  const TEST_SIGNER = '0xe02bd7a6c8aa401189aebb5bad755c2610940a73';
+  const PRODUCTION_SIGNER = '0x5ed3176045f68617b0958a61ac1868875c98c14d';
+  const FIXTURES = {
+    '8d845271aa948a59a66bb99b609683494b16cbfe18f7b1269787e470ab48397e': 'Official full ciphertext fixture',
+    'f329e9c2d32febf4e243189648ee0a3554e413cedf48c407c65faa778722006e': 'Official partial ciphertext fixture'
+  };
+  const SOURCES = {
+    'https://www.githubstatus.com/api/v2/status.json': 'GitHub',
+    'https://status.digitalocean.com/api/v2/status.json': 'DigitalOcean'
+  };
+  const SELECTORS = {
+    pageId: '$.page.id', updatedAt: '$.page.updated_at',
+    indicator: '$.status.indicator', description: '$.status.description'
+  };
+  const MAX_BYTES = 256 * 1024;
+  const enc = new TextEncoder(), decoder = new TextDecoder('utf-8', {fatal:true});
+  const assert = (ok, message) => { if (!ok) throw new Error(message); };
+  const hex = (bytes) => Array.from(bytes, b => b.toString(16).padStart(2, '0')).join('');
+  const unhex = (s, n) => {
+    assert(typeof s === 'string' && /^[0-9a-f]+$/i.test(s) && s.length % 2 === 0 && (n === undefined || s.length === n*2), 'Invalid hexadecimal field');
+    return Uint8Array.from(s.match(/../g), x => parseInt(x,16));
+  };
+  async function hashBytes(bytes) { return hex(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))); }
+  function digest(p, ethers) {
+    const u = ethers.utils;
+    assert(p && typeof p === 'object' && p.request && Array.isArray(p.reponseResolve), 'Invalid signed envelope');
+    const request = ['url','header','method','body'].map(k => p.request[k]);
+    assert(request.every(v => typeof v === 'string'), 'Invalid request encoding');
+    assert(p.reponseResolve.length > 0 && p.reponseResolve.length <= 16, 'Unsupported selector count');
+    const resolve = p.reponseResolve.flatMap(r => ['keyName','parseType','parsePath'].map(k => r[k]));
+    assert(resolve.every(v => typeof v === 'string'), 'Invalid selector encoding');
+    assert([p.data,p.attConditions,p.additionParams].every(v => typeof v === 'string'), 'Invalid signed strings');
+    assert(Number.isSafeInteger(p.timestamp) && p.timestamp > 0, 'Invalid signed timestamp');
+    assert(typeof p.recipient === 'string' && u.isAddress(p.recipient), 'Invalid recipient');
+    const rh = u.keccak256(u.solidityPack(['string','string','string','string'],request));
+    const sh = u.keccak256(u.solidityPack(resolve.map(()=>'string'),resolve));
+    return u.keccak256(u.solidityPack(['address','bytes32','bytes32','string','string','uint64','string'],[p.recipient,rh,sh,p.data,p.attConditions,p.timestamp,p.additionParams]));
+  }
+  async function decryptFixture(p, keyHex) {
+    const parsed = JSON.parse(p.data), types = Object.keys(parsed);
+    assert(types.length === 1 && ['CompleteHttpResponseCiphertext','PartialHttpResponseCiphertext'].includes(types[0]), 'Unsupported ciphertext format');
+    const partial = types[0].startsWith('Partial');
+    const payload = JSON.parse(parsed[types[0]]);
+    assert(Array.isArray(payload.packets) && payload.packets.length === 1, 'Unsupported packet count');
+    const records = payload.packets[0].records;
+    assert(Array.isArray(records) && records.length > 0 && records.length <= 32, 'Invalid records');
+    const key = await crypto.subtle.importKey('raw',unhex(keyHex,16),'AES-CTR',false,['encrypt']);
+    async function stream(nonce, id, length) {
+      const ctr = new Uint8Array(16); ctr.set(nonce);
+      new DataView(ctr.buffer).setUint32(12,id);
+      return new Uint8Array(await crypto.subtle.encrypt({name:'AES-CTR',counter:ctr,length:32},key,new Uint8Array(length)));
+    }
+    let result = '';
+    for (const r of records) {
+      const c = unhex(r.ciphertext), nonce = unhex(r.nonce,12);
+      assert(c.length <= MAX_BYTES,'Ciphertext too large');
+      let counters;
+      if (partial) {
+        assert(Array.isArray(r.blocks) && r.blocks.length <= 4096,'Invalid partial blocks');
+        const out = []; let last = -1;
+        for (const block of r.blocks) {
+          assert(Number.isInteger(block.id) && block.id > last && block.id < 100000 && Array.isArray(block.mask) && block.mask.length === 16 && block.mask.every(x=>x===0||x===1),'Invalid block mask');
+          last=block.id;
+          const bytes=await stream(nonce,block.id+2,16);
+          bytes.forEach((b,i)=>{if(block.mask[i])out.push(b);});
+        }
+        assert(out.length===c.length,'Partial length mismatch'); counters=out;
+      } else counters=await stream(nonce,2,c.length);
+      const plaintext=decoder.decode(c.map((b,i)=>b^counters[i]));
+      if(partial) result+=plaintext;
+      else {
+        assert(Array.isArray(r.json_block_positions) && r.json_block_positions.length <= 256,'Invalid JSON positions');
+        const chars=Array.from(plaintext);
+        for(const pos of r.json_block_positions){
+          assert(Array.isArray(pos)&&pos.length===2&&pos.every(Number.isInteger)&&pos[0]>=0&&pos[1]>=pos[0]&&pos[0]<chars.length&&pos[1]<MAX_BYTES,'Invalid JSON range');
+          result+=chars.slice(pos[0],pos[1]+1).join('');
+        }
+      }
+      assert(result.length<=MAX_BYTES,'Decoded content too large');
+    }
+    const value=JSON.parse(result);
+    const legacy=value?.data?.user?.result?.legacy, core=value?.data?.user?.result?.core;
+    assert(Number.isSafeInteger(legacy?.followers_count) && typeof core?.screen_name==='string','Expected official fixture fields absent');
+    return {followers:legacy.followers_count, account:core.screen_name};
+  }
+  async function verify(raw, ethers, now=Date.now()) {
+    const checks=[]; const pass=(name, detail)=>checks.push({name,detail,pass:true});
+    const report={classification:'rejected',checks,eligible:false,now};
+    try {
+      assert(typeof raw==='string' && enc.encode(raw).length<=MAX_BYTES,'Input exceeds 256 KiB');
+      report.sha256=await hashBytes(enc.encode(raw));
+      pass('Input bounds','JSON, at most 256 KiB');
+      const obj=JSON.parse(raw), p=obj.public_data||obj;
+      const encrypted=Boolean(obj.public_data);
+      assert(Array.isArray(p.signatures)&&p.signatures.length===1&&/^0x[0-9a-f]{130}$/i.test(p.signatures[0]),'Expected one 65-byte signature');
+      assert(['1b','1c'].includes(p.signatures[0].slice(-2).toLowerCase()),'Unsupported recovery ID');
+      const h=digest(p,ethers); report.signedDigest=h;
+      report.signer=ethers.utils.recoverAddress(h,p.signatures[0]).toLowerCase();
+      report.source=p.request.url; report.timestamp=p.timestamp;
+      const isFixture=Boolean(FIXTURES[report.sha256]);
+      if (encrypted) {
+        assert(isFixture,'Encrypted inputs require a pinned official fixture. The detached key is outside the signed envelope.');
+        assert(report.signer===TEST_SIGNER,'Fixture signer mismatch');
+        pass('Signature','Recovered pinned Primus test signer');
+        assert(new URL(p.request.url).origin==='https://x.com' && p.request.method==='GET','Fixture source mismatch');
+        pass('Source binding','Exact published bundle hash and signed request');
+        report.fields=await decryptFixture(p,obj.private_data?.aes_key);
+        pass('Ciphertext','Decoded both required fields from signed ciphertext and pinned key');
+        report.classification='official-test'; report.name=FIXTURES[report.sha256];
+        report.ageMs=now-p.timestamp;
+        pass('Trust domain','Historical test signer; excluded from incident policies');
+        return report;
+      }
+      assert(report.signer===PRODUCTION_SIGNER,'Signer is outside the SDK 0.3.9 production allowlist');
+      pass('Signature','Recovered the pinned SDK production signer');
+      assert(Object.hasOwn(SOURCES,p.request.url)&&p.request.method==='GET'&&p.request.body==='','Exact supported service endpoint, method and empty body required');
+      pass('Source binding','Exact signed HTTPS URL and method');
+      assert(p.reponseResolve.length===4&&new Set(p.reponseResolve.map(x=>x.keyName)).size===4&&p.reponseResolve.every(x=>Object.hasOwn(SELECTORS,x.keyName)&&x.parseType==='json'&&SELECTORS[x.keyName]===x.parsePath),'Required signed selectors do not match');
+      const conditions=JSON.parse(p.attConditions);
+      assert(Array.isArray(conditions)&&conditions.length===4&&conditions.every(c=>c.op==='NONE'&&Object.values(SELECTORS).includes(c.field))&&new Set(conditions.map(c=>c.field)).size===4,'Unsupported reveal conditions');
+      assert(['','{}','{"Accept":"application/json"}','{"accept":"application/json"}'].includes(p.request.header),'Unsupported signed headers');
+      assert(p.recipient.toLowerCase()==='0x0000000000000000000000000000000000000000','Unexpected recipient');
+      const data=JSON.parse(p.data);
+      assert(data&&typeof data==='object'&&!Array.isArray(data)&&Object.keys(data).length===4&&Object.keys(SELECTORS).every(k=>typeof data[k]==='string'&&data[k].length>0&&data[k].length<=2048),'Unsupported plain field format');
+      assert(['none','minor','major','critical','maintenance'].includes(data.indicator),'Unknown status indicator');
+      const updated=Date.parse(data.updatedAt);
+      assert(Number.isFinite(updated)&&updated<=p.timestamp+300000,'Invalid provider timestamp');
+      pass('Field binding','Four signed JSON reveal selectors and typed values');
+      assert(p.timestamp>=1e12&&p.timestamp<=now+300000,'Invalid/future signed timestamp');
+      report.ageMs=now-p.timestamp;
+      report.fields=data; report.provider=SOURCES[p.request.url];
+      report.classification='production'; report.name=report.provider+' status';
+      report.eligible=report.ageMs<=3600000;
+      checks.push({name:'Freshness',detail:report.eligible?'Attestation within 60 minutes':'Historical production evidence; excluded by default',pass:report.eligible});
+      return report;
+    } catch(error) {
+      checks.push({name:'Rejected',detail:error.message.slice(0,240),pass:false});
+      return report;
+    }
+  }
+  // Replay never mixes evidence domains. Missing, stale or contradictory values fail closed.
+  function replay(observations, policy, asOf, mode) {
+    const ids=['GitHub','DigitalOcean'], steps=[];
+    for(const provider of ids){
+      const pool=observations.filter(x=>x.provider===provider&&x.classification===mode&&x.observedAt<=asOf&&asOf-x.observedAt<=policy.maxAgeMinutes*60000);
+      const latest=pool.sort((a,b)=>b.observedAt-a.observedAt);
+      if(!latest.length){steps.push({provider,status:'unknown',reason:'No fresh eligible observation'});continue;}
+      const same=latest.filter(x=>x.observedAt===latest[0].observedAt);
+      const conflict=new Set(same.map(x=>x.indicator)).size>1;
+      steps.push({provider,status:conflict?'conflict':latest[0].indicator,reason:conflict?'Conflicting observations for the same provider and time':'Latest eligible observation',observedAt:latest[0].observedAt});
+    }
+    const invalid=steps.some(x=>['unknown','conflict'].includes(x.status));
+    const down=steps.some(x=>['major','critical'].includes(x.status));
+    const degraded=steps.some(x=>['minor','maintenance'].includes(x.status));
+    const verdict=invalid?'HOLD':down?'BLOCK':degraded&&policy.blockMinor?'BLOCK':degraded?'REVIEW':'ALLOW';
+    return {policy,asOf,mode,steps,verdict};
+  }
+  root.EventCairn={verify,replay,digest,hashBytes,MAX_BYTES,FIXTURES,TEST_SIGNER,PRODUCTION_SIGNER};
+})(globalThis);
+</script>
+<script>const E=EventCairn,$=id=>document.getElementById(id);
+let records=[], selected=null, anchor=Date.now(), running=false, sequence=0, lastReplay=null;
+const fixtureBase='https://raw.githubusercontent.com/primus-labs/zktls-att-verification/c5f99a42f6ab3a8913dabdcac360a2be6429e945/data/';
+function elem(tag,text,cls){const el=document.createElement(tag);if(text!=null)el.textContent=text;if(cls)el.className=cls;return el;}
+function timestamp(ms){return new Date(ms).toLocaleString();}
+function policy(){const strict=$('policy').value==='2.0';return {version:strict?'2.0':'1.0',maxAgeMinutes:strict?15:60,blockMinor:strict};}
+function observations(){
+ if($('domain').value==='production')return records.filter(r=>r.report.classification==='production').map(r=>({provider:r.report.provider,classification:'production',indicator:r.report.fields.indicator,observedAt:r.report.timestamp,evidenceHash:r.report.sha256}));
+ const t=anchor-5*60000, scenario=$('scenario').value, time=scenario==='stale'?anchor-90*60000:t;
+ const rows=[{provider:'GitHub',indicator:'none'},{provider:'DigitalOcean',indicator:scenario==='outage'?'major':'none'}].map(o=>({...o,classification:'synthetic',observedAt:time}));
+ if(scenario==='conflict')rows.push({...rows[0],indicator:'critical'});
+ return rows;
+}
+function renderDecision(reveal=true){
+ const mode=$('domain').value, asOf=anchor+Number($('asOf').value)*60000;
+ $('asOfLabel').textContent=timestamp(asOf); $('domainBadge').textContent=mode==='production'?'Production':'Synthetic scenario';
+ $('scenario').disabled=mode!=='synthetic';
+ const r=E.replay(observations(),policy(),asOf,mode);lastReplay=r;
+ $('policyName').textContent='v'+r.policy.version;
+ const nodes=[$('githubNode'),$('digitalNode')], labels=[$('githubStatus'),$('digitalStatus')];
+ r.steps.forEach((s,i)=>{labels[i].textContent=reveal?s.status:'Evaluating…';nodes[i].className='node '+(reveal?(s.status==='none'?'active':['major','critical'].includes(s.status)?'bad':'warn'):'');});
+ $('verdict').textContent=reveal?r.verdict:'…';$('verdict').className='decision '+(r.verdict==='ALLOW'?'allow':r.verdict==='BLOCK'?'block':'hold');
+ $('decisionReason').textContent=reveal?r.steps.map(s=>s.provider+': '+s.reason).join(' · '):'Evaluating selected dependency observations…';
+ $('trace').replaceChildren(...r.steps.map(s=>elem('span',s.provider+' → '+s.status,'step'+(reveal?' revealed':''))),elem('span','Policy v'+r.policy.version+' → '+r.verdict,'step'+(reveal?' revealed':'')));
+ return r;
+}
+async function animateReplay(){
+ const ticket=++sequence, r=renderDecision(false);
+ for(const [i,s] of r.steps.entries()){
+  await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?0:350));
+  if(ticket!==sequence)return;
+  const node=[ $('githubNode'),$('digitalNode') ][i]; const label=[ $('githubStatus'),$('digitalStatus') ][i];
+  label.textContent=s.status;node.className='node '+(s.status==='none'?'active':['major','critical'].includes(s.status)?'bad':'warn');
+  $('trace').children[i].classList.add('revealed');
+ }
+ if(ticket===sequence)renderDecision();
+}
+function update(){++sequence;renderDecision();renderTimeline();}
+function renderTimeline(){
+ for(const [id,kind] of [['prodCount','production'],['testCount','official-test'],['rejectCount','rejected']])$(id).textContent=records.filter(r=>r.report.classification===kind).length;
+ const timeline=$('timeline');timeline.replaceChildren();
+ if(!records.length)timeline.append(elem('div','No imported evidence yet.','empty'));
+ records.slice().reverse().forEach(r=>{
+  const p=r.report,row=elem('button',null,'row'+(selected===r?' selected':''));
+  row.append(elem('span',null,'dot '+(p.classification==='rejected'?'bad':'good')));
+  const info=elem('div');info.append(elem('strong',p.name||r.name),elem('small',timestamp(p.timestamp||p.now)));
+  row.append(info,elem('span',p.classification==='official-test'?'Official test':p.classification==='production'?'Production':'Rejected','kind'));
+  row.onclick=()=>{selected=r;renderTimeline();renderInspector();};timeline.append(row);
+ });
+ $('tamper').disabled=running||!selected||selected.report.classification==='rejected';
+}
+function renderInspector(){
+ const panel=$('inspector');panel.replaceChildren();panel.className='';
+ if(!selected){panel.className='empty';panel.textContent='Select an evidence record to inspect its verification trace.';return;}
+ const r=selected.report;
+ for(const c of r.checks){const row=elem('div',null,'check');row.append(elem('span',c.pass?'✓':'×','symbol'+(c.pass?'':' bad')));const detail=elem('div');detail.append(elem('strong',c.name),elem('small',c.detail));row.append(detail);panel.append(row);}
+ const box=elem('details',null,'details');box.append(elem('summary','Signed metadata and decoded fields'),elem('pre',JSON.stringify({classification:r.classification,sha256:r.sha256,signer:r.signer,source:r.source,timestamp:r.timestamp,fields:r.fields},null,2)));panel.append(box);
+}
+function busy(value){running=value;for(const id of ['full','partial','import','clear'])$(id).disabled=value; $('tamper').disabled=value||!selected||selected.report.classification==='rejected';}
+async function process(raw,name){
+ if(!globalThis.ethers)throw new Error('Pinned cryptographic library failed to load. Reload with network access.');
+ if(records.length>=30)throw new Error('Maximum 30 imported records per session');
+ const report=await E.verify(raw,ethers);
+ if(records.some(x=>x.report.sha256&&x.report.sha256===report.sha256)){throw new Error('Duplicate evidence bundle');}
+ const record={raw,name,report};records.push(record);selected=record;
+ $('status').textContent=report.classification==='rejected'?'Rejected: '+report.checks.at(-1).detail:'Verified '+report.name;
+ update();renderInspector();
+}
+async function task(work){if(running)return;busy(true);$('status').textContent='Verifying…';try{await work();}catch(e){$('status').textContent=e.message;}finally{busy(false);}}
+$('full').onclick=()=>task(async()=>{const res=await fetch(fixtureBase+'attestation_data.json',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw new Error('Official fixture download failed; import the pinned file manually.');await process(await res.text(),'Official full fixture');});
+$('partial').onclick=()=>task(async()=>{const res=await fetch(fixtureBase+'partial_attestation_data.json',{signal:AbortSignal.timeout(15000)});if(!res.ok)throw new Error('Official fixture download failed; import the pinned file manually.');await process(await res.text(),'Official partial fixture');});
+$('import').onclick=()=>$('file').click();
+$('file').onchange=()=>task(async()=>{const f=$('file').files[0];$('file').value='';if(!f)return;if(f.size>E.MAX_BYTES)throw new Error('File exceeds 256 KiB');await process(await f.text(),f.name);});
+$('tamper').onclick=()=>task(async()=>{const raw=JSON.parse(selected.raw),p=raw.public_data||raw;p.signatures[0]='0x'+(p.signatures[0].slice(2,4)==='00'?'01':'00')+p.signatures[0].slice(4);await process(JSON.stringify(raw),'Modified signature test');});
+$('clear').onclick=()=>{records=[];selected=null;update();renderInspector();$('status').textContent='Imports cleared.';};
+$('replay').onclick=animateReplay;
+$('now').onclick=()=>{anchor=Date.now();$('asOf').value=0;update();};
+for(const id of ['domain','policy','asOf','scenario'])$(id).oninput=update;
+$('githubNode').onclick=()=>{const row=records.find(r=>r.report.provider==='GitHub');if(row){selected=row;renderTimeline();renderInspector();}else $('status').textContent='No GitHub production evidence imported.';};
+$('digitalNode').onclick=()=>{const row=records.find(r=>r.report.provider==='DigitalOcean');if(row){selected=row;renderTimeline();renderInspector();}else $('status').textContent='No DigitalOcean production evidence imported.';};
+$('export').onclick=()=>{
+ const report={schema:'eventcairn-audit-v1',createdAt:Date.now(),verifier:'Primus Core SDK 0.3.9 encoding; Rust fixture parity',replay:lastReplay,observations:observations(),records:records.map(r=>({name:r.name,raw:r.raw,verification:r.report}))};
+ const a=elem('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.download='EventCairn-audit.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+if(!globalThis.ethers)$('status').textContent='Cryptographic library unavailable. Refresh with internet access to verify.';
+update();
+</script>
+</body></html>
